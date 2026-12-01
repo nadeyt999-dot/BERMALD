@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#160d20">
+<title>Встреча с любимостью 💗</title>
+<style>
+:root{color-scheme:dark;--pink:#ff8fc8;--pale:#ffd6eb;--bg:#100b17}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:34px 18px 28px;display:flex;align-items:center;justify-content:center;overflow-x:hidden;color:#fff;font-family:ui-rounded,"Segoe UI",system-ui,sans-serif;background:radial-gradient(ellipse at 18% 12%,#482344 0,transparent 38%),radial-gradient(ellipse at 85% 85%,#30204c 0,transparent 42%),linear-gradient(145deg,#100b17,#1b1024 55%,#120c1c)}
+.wrap{width:min(900px,100%);text-align:center;position:relative}
+.eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#e8a9d0;margin-bottom:12px}
+h1{font-size:clamp(28px,6vw,52px);line-height:1.08;margin:0 0 12px;font-weight:850;letter-spacing:.02em;background:linear-gradient(100deg,#fff1f8,#ff9bce 48%,#d7b6ff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 8px 35px #ff8fc833}
+.subtitle{color:#d9bfd4;font-size:15px;margin-bottom:34px}
+.timer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:660px;margin:0 auto 46px}
+.unit{padding:18px 8px 15px;border:1px solid #ffffff20;border-radius:22px;background:linear-gradient(145deg,#ffffff16,#ffffff08);box-shadow:0 12px 35px #0004,inset 0 1px #ffffff20;backdrop-filter:blur(12px)}
+.num{font-size:clamp(32px,7vw,56px);font-weight:850;line-height:1;color:#ffadd7;text-shadow:0 0 24px #ff75bd66;font-variant-numeric:tabular-nums}
+.unit small{display:block;margin-top:9px;color:#d9b8d2;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.hearts{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-items:start}
+.heart-card{min-width:0;display:flex;flex-direction:column;align-items:center}
+.heart-card:nth-child(2){transform:translateY(17px) rotate(3deg)}
+.heart-card:nth-child(3){transform:translateY(-8px) rotate(-3deg)}
+.heart-card:nth-child(4){transform:translateY(12px) rotate(2deg)}
+.heart{border:0;background:none;padding:0;cursor:pointer;position:relative;width:clamp(95px,15vw,138px);aspect-ratio:1;filter:drop-shadow(0 13px 15px #0006);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.heart:hover{transform:translateY(-7px) scale(1.07)}
+.heart:active{transform:scale(.94)}
+.heart svg{width:100%;height:100%;overflow:visible}
+.heart-label{position:absolute;inset:0;display:grid;place-items:center;padding-top:9%;font-size:clamp(10px,1.5vw,13px);font-weight:900;letter-spacing:.08em;color:#8f285d;text-shadow:0 1px 0 #fff8;pointer-events:none}
+.tap{font-size:10px;letter-spacing:.2em;color:#f4b7d8;margin-top:5px}
+.message{margin-top:14px;min-height:0;max-height:0;opacity:0;transform:translateY(-5px) scale(.96);overflow:hidden;padding:0 15px;border-radius:16px;background:#ffffff12;border:1px solid #ffffff20;color:#ffe0ef;font-weight:650;transition:all .35s ease}
+.heart-card.open .message{opacity:1;max-height:90px;padding:12px 15px;transform:translateY(0) scale(1)}
+.heart-card.open .heart{animation:pop .42s ease}
+@keyframes pop{50%{transform:scale(1.13) rotate(-4deg)}}
+.footer{margin-top:58px;color:#c8a9c5;font-size:13px;letter-spacing:.12em}
+.spark{position:fixed;color:#ffacd6;opacity:.24;pointer-events:none;animation:float 9s ease-in-out infinite}
+.spark:nth-child(1){top:9%;left:8%;font-size:23px}.spark:nth-child(2){top:20%;right:9%;font-size:16px;animation-delay:-3s}.spark:nth-child(3){bottom:13%;left:12%;font-size:18px;animation-delay:-5s}.spark:nth-child(4){bottom:18%;right:8%;font-size:25px;animation-delay:-2s}
+@keyframes float{50%{transform:translateY(-20px) rotate(15deg)}}
+@media(max-width:600px){body{padding:28px 14px}.timer{gap:7px;margin-bottom:35px}.unit{border-radius:16px;padding:15px 3px 12px}.unit small{font-size:9px}.hearts{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px;max-width:430px;margin:auto}.heart-card:nth-child(n){transform:none}.heart{width:clamp(112px,31vw,145px)}.footer{margin-top:42px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="spark">♡</div><div class="spark">✦</div><div class="spark">♡</div><div class="spark">✧</div>
+<main class="wrap">
+<div class="eyebrow">самый важный отсчёт</div>
+<h1>ВСТРЕЧА С ЛЮБИМОСТЬЮ</h1>
+<div class="subtitle">Каждая секунда приближает этот момент 💗</div>
+<section class="timer" aria-label="Обратный отсчёт">
+<div class="unit"><div class="num" id="days">000</div><small>дней</small></div>
+<div class="unit"><div class="num" id="hours">00</div><small>часов</small></div>
+<div class="unit"><div class="num" id="minutes">00</div><small>минут</small></div>
+<div class="unit"><div class="num" id="seconds">00</div><small>секунд</small></div>
+</section>
+<section class="hearts" aria-label="Секретные сердечки">
+<div class="heart-card"><button class="heart" aria-label="Открыть сердечко"><svg viewBox="0 0 120 112" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd1e8"/><stop offset=".48" stop-color="#ff8fc5"/><stop offset="1" stop-color="#e84f9c"/></linearGradient></defs><path d="M60 104C48 92 8 62 8 34 8 3 47-5 60 24 73-5 112 3 112 34c0 28-40 58-52 70Z" fill="url(#g1)" stroke="#ffe2f1" stroke-width="2"/><path d="M24 30C27 15 42 11 51 20" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="5" stroke-linecap="round"/></svg><span class="heart-label">НАЖМИ</span></button><span class="tap">♡ ТЫК ♡</span><div class="message">люблю тебя</div></div>
+<div class="heart-card"><button class="heart" aria-label="Открыть сердечко"><svg viewBox="0 0 120 112" aria-hidden="true"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe0ef"/><stop offset=".5" stop-color="#ff9bcf"/><stop offset="1" stop-color="#dc5cae"/></linearGradient></defs><path d="M60 104C48 92 8 62 8 34 8 3 47-5 60 24 73-5 112 3 112 34c0 28-40 58-52 70Z" fill="url(#g2)" stroke="#ffe2f1" stroke-width="2"/><path d="M24 30C27 15 42 11 51 20" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="5" stroke-linecap="round"/></svg><span class="heart-label">НАЖМИ</span></button><span class="tap">♡ ТЫК ♡</span><div class="message">СКОРО ВСТРРР</div></div>
+<div class="heart-card"><button class="heart" aria-label="Открыть сердечко"><svg viewBox="0 0 120 112" aria-hidden="true"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd6ed"/><stop offset=".5" stop-color="#ff8fc8"/><stop offset="1" stop-color="#d94b9b"/></linearGradient></defs><path d="M60 104C48 92 8 62 8 34 8 3 47-5 60 24 73-5 112 3 112 34c0 28-40 58-52 70Z" fill="url(#g3)" stroke="#ffe2f1" stroke-width="2"/><path d="M24 30C27 15 42 11 51 20" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="5" stroke-linecap="round"/></svg><span class="heart-label">НАЖМИ</span></button><span class="tap">♡ ТЫК ♡</span><div class="message">ЛОВ МОЯ</div></div>
+<div class="heart-card"><button class="heart" aria-label="Открыть сердечко"><svg viewBox="0 0 120 112" aria-hidden="true"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe0f0"/><stop offset=".5" stop-color="#ff9bce"/><stop offset="1" stop-color="#e85aab"/></linearGradient></defs><path d="M60 104C48 92 8 62 8 34 8 3 47-5 60 24 73-5 112 3 112 34c0 28-40 58-52 70Z" fill="url(#g4)" stroke="#ffe2f1" stroke-width="2"/><path d="M24 30C27 15 42 11 51 20" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="5" stroke-linecap="round"/></svg><span class="heart-label">НАЖМИ</span></button><span class="tap">♡ ТЫК ♡</span><div class="message">скинь ножки</div></div>
+</section>
+<div class="footer">канаш = 👎</div>
+</main>
+<script>
+const target = new Date(2026, 11, 30, 13, 30, 0).getTime();
+const pad = n => String(n).padStart(2,'0');
+function tick(){
+ let left=Math.max(0,target-Date.now());
+ const d=Math.floor(left/86400000); left%=86400000;
+ const h=Math.floor(left/3600000); left%=3600000;
+ const m=Math.floor(left/60000); const s=Math.floor((left%60000)/1000);
+ document.getElementById('days').textContent=String(d).padStart(3,'0');
+ document.getElementById('hours').textContent=pad(h);
+ document.getElementById('minutes').textContent=pad(m);
+ document.getElementById('seconds').textContent=pad(s);
+}
+tick();setInterval(tick,1000);
+document.querySelectorAll('.heart-card').forEach(card=>{
+ const btn=card.querySelector('.heart');let timer;
+ btn.addEventListener('click',()=>{
+  const opening=!card.classList.contains('open');
+  document.querySelectorAll('.heart-card.open').forEach(other=>{other.classList.remove('open');clearTimeout(other._timer)});
+  if(opening){card.classList.add('open');card._timer=setTimeout(()=>card.classList.remove('open'),20000)}
+ });
+});
+</script>
+</body>
+</html>
